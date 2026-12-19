@@ -44,6 +44,23 @@ export const SEO = ({
       name: config.siteTitle,
       alternateName: config.siteTitle,
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: config.siteTitle,
+      url: siteUrl,
+      jobTitle: config.role,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Makassar',
+        addressCountry: 'ID',
+      },
+      sameAs: Object.values(config.social),
+      worksFor: {
+        '@type': 'Organization',
+        name: config.organization,
+      },
+    },
   ]
 
   if (postSEO && postNode) {

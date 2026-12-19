@@ -14,7 +14,7 @@ module.exports = {
     pathPrefix: '/',
     siteUrl: 'https://www.ericliputra.com',
     description:
-      'IT Specialist, web builder, and curious tinkerer from Makassar, Indonesia.',
+      'IT professional and software developer based in Makassar, Indonesia, leading IT operations at RS Stella Maris Makassar across software engineering, infrastructure, and healthcare technology.',
     logo: 'https://www.ericliputra.com/logo.png',
   },
   plugins: [
@@ -27,7 +27,7 @@ module.exports = {
         name: 'Eric Liputra',
         short_name: 'Eric Liputra',
         description:
-          'IT Specialist, web builder, and curious tinkerer from Makassar, Indonesia.',
+          'IT professional and software developer based in Makassar, Indonesia, leading IT operations at RS Stella Maris Makassar.',
         start_url: '/',
         background_color: '#fafaf8',
         theme_color: '#4338ca',

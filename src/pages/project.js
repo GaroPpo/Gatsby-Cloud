@@ -4,7 +4,7 @@ import { Link } from 'gatsby'
 import { Layout } from '../components/Layout'
 import { SEO } from '../components/SEO'
 import { ExternalLinkIcon } from '../components/Icons'
-import { projectsList } from '../data/projectsList'
+import { projectCategories, projectsList } from '../data/projectsList'
 
 export default function Projects() {
   return (
@@ -13,13 +13,23 @@ export default function Projects() {
           <span className="section-kicker">Work</span>
           <h1 className="page-title">Projects</h1>
           <p className="page-subtitle">
-            A curated archive of WordPress themes, desktop utilities, and web
-            projects I’ve built and shared over the years.
+          Selected work and representative areas across healthcare technology,
+          software, infrastructure, and networking. Internal work is described
+          at a high level to protect organizational and operational details.
           </p>
         </header>
 
-        <section className="projects-grid">
-          {projectsList.map((project) => (
+        {projectCategories.map((category) => (
+          <section className="project-category-section" key={category.id}>
+            <header className="section-header">
+              <div>
+                <span className="section-kicker">Selected work</span>
+                <h2 className="section-title">{category.title}</h2>
+                <p className="page-subtitle">{category.description}</p>
+              </div>
+            </header>
+            <div className="projects-grid">
+          {projectsList.filter((item) => item.category === category.id).map((project) => (
             <article className="project-card" key={project.slug}>
               <div>
                 <div className="project-card-top">
@@ -38,10 +48,12 @@ export default function Projects() {
                   >
                     {project.name}
                   </a>
-                ) : (
+                ) : project.writeup ? (
                   <Link className="project-card-title" to={project.writeup}>
                     {project.name}
                   </Link>
+                ) : (
+                  <h3 className="project-card-title">{project.name}</h3>
                 )}
 
                 <p className="project-card-desc">{project.tagline}</p>
@@ -78,11 +90,16 @@ export default function Projects() {
                       <ExternalLinkIcon size={13} />
                     </a>
                   )}
+                  {project.statusLabel && (
+                    <span className="project-status">{project.statusLabel}</span>
+                  )}
                 </div>
               </div>
             </article>
           ))}
-      </section>
+            </div>
+          </section>
+        ))}
     </div>
   )
 }
@@ -92,7 +109,7 @@ Projects.Layout = Layout
 export const Head = ({ location }) => (
   <SEO
     title="Projects"
-    description="Open-source tools, custom themes, and web builds by Eric Liputra."
+    description="Selected healthcare technology, software, infrastructure, and networking work by Eric Liputra."
     pathname={location.pathname}
   />
 )

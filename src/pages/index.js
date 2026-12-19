@@ -18,16 +18,8 @@ import {
 } from '../components/Icons'
 import { projectsList } from '../data/projectsList'
 import { careerTimeline } from '../data/timeline'
+import { toolkitCategories } from '../data/toolkit'
 import { getSimplifiedPosts } from '../utils/helpers'
-
-const toolkitTags = [
-  'Web & WordPress',
-  'Gatsby / React',
-  'VB.NET / POS',
-  'MySQL',
-  'Hospital IT',
-  'Networks',
-]
 
 export default function Index({ data }) {
   const latest = data.latest.edges
@@ -37,7 +29,7 @@ export default function Index({ data }) {
     () => projectsList.filter((project) => project.highlight),
     []
   )
-  const yearsBuilding = new Date().getFullYear() - 2011
+  const publicProjects = projectsList.filter((project) => project.public).length
 
   return (
     <>
@@ -47,7 +39,9 @@ export default function Index({ data }) {
           <div className="hero-eyebrow">
             <span className="status-dot" aria-hidden="true" />
             <MapPinIcon size={13} />
-            <span>Makassar, Indonesia · IT Specialist</span>
+            <span>
+              Makassar, Indonesia · Head of IT &amp; Software Developer
+            </span>
           </div>
 
           <div className="hero-top-row">
@@ -56,9 +50,12 @@ export default function Index({ data }) {
                 Hey, I’m <em>Eric Liputra</em>.
               </h1>
               <p className="hero-lead">
-                Welcome to my digital home. I’m an IT Specialist at Stella Maris
-                Makassar Hospital and a self-taught web builder — sharing notes
-                from software, systems, and the lessons learned along the way.
+                I’m an IT professional and software developer based in Makassar,
+                Indonesia, currently leading IT operations at RS Stella Maris
+                Makassar. My work spans reliable systems, infrastructure,
+                software, and technology for healthcare and business operations.
+                This is my digital home: things I’ve built, lessons I’ve learned,
+                and ideas I’m exploring.
               </p>
 
               <div className="hero-cta-row">
@@ -175,15 +172,17 @@ export default function Index({ data }) {
                 <SparkIcon size={13} />
                 <span>Focus &amp; Toolkit</span>
               </div>
-              <div className="chip-cloud">
-                {toolkitTags.map((tag) => (
-                  <span key={tag} className="chip">
-                    {tag}
-                  </span>
+              <div className="toolkit-list">
+                {toolkitCategories.map((item) => (
+                  <div className="toolkit-row" key={item.category}>
+                    <span className="toolkit-category">{item.category}</span>
+                    <span>{item.items}</span>
+                  </div>
                 ))}
               </div>
               <p className="bento-clock-sub" style={{ margin: 0 }}>
-                Currently optimizing hospital infrastructure &amp; operations.
+                A practical mix of software, infrastructure, healthcare systems,
+                and operations.
               </p>
             </article>
 
@@ -211,12 +210,12 @@ export default function Index({ data }) {
                   <span className="stat-label">Notes</span>
                 </div>
                 <div className="stat-item">
-                  <span className="stat-value">{projectsList.length}</span>
-                  <span className="stat-label">Builds</span>
+                  <span className="stat-value">{publicProjects}</span>
+                  <span className="stat-label">Public projects</span>
                 </div>
                 <div className="stat-item">
-                  <span className="stat-value">{yearsBuilding}</span>
-                  <span className="stat-label">Yrs</span>
+                  <span className="stat-value">2011</span>
+                  <span className="stat-label">Started learning</span>
                 </div>
               </div>
               <Link to="/blog/" className="btn-ghost-link">
@@ -353,6 +352,7 @@ export default function Index({ data }) {
                   <h3 className="timeline-role">{entry.role}</h3>
                   <span className="timeline-org">· {entry.org}</span>
                 </div>
+                <span className="timeline-type">{entry.type}</span>
                 <p className="timeline-desc">{entry.description}</p>
               </div>
             ))}
