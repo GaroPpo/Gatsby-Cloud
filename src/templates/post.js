@@ -6,13 +6,13 @@ import { Layout } from '../components/Layout'
 import { SEO } from '../components/SEO'
 import { ArrowLeftIcon, ArrowRightIcon, ClockIcon } from '../components/Icons'
 import { slugify } from '../utils/helpers'
+import { ContentImageLightbox } from '../components/ContentImageLightbox'
 
 export default function PostTemplate({ data, pageContext }) {
   const post = data.markdownRemark
   const { title, date, thumbnail, categories = [], tags = [] } = post.frontmatter
   const { previous, next } = pageContext || {}
   const featuredImage = thumbnail ? getImage(thumbnail) : null
-
   return (
     <article className="article-wrap">
         <div className="prose-container">
@@ -55,11 +55,7 @@ export default function PostTemplate({ data, pageContext }) {
             </div>
           )}
 
-          <div
-            id={post.fields.slug}
-            className="post-content"
-            dangerouslySetInnerHTML={{ __html: post.html }}
-          />
+          <ContentImageLightbox id={post.fields.slug} html={post.html} />
 
           {tags && tags.length > 0 && (
             <div className="article-tags-footer">

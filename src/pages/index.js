@@ -1,9 +1,9 @@
-import React, { useMemo } from 'react'
-import { Link, graphql } from 'gatsby'
+import React, { useMemo } from "react";
+import { Link, graphql } from "gatsby";
 
-import { Layout } from '../components/Layout'
-import { SEO } from '../components/SEO'
-import { Posts } from '../components/Posts'
+import { Layout } from "../components/Layout";
+import { SEO } from "../components/SEO";
+import { Posts } from "../components/Posts";
 import {
   ArrowRightIcon,
   BookOpenIcon,
@@ -15,21 +15,23 @@ import {
   MapPinIcon,
   SparkIcon,
   TerminalIcon,
-} from '../components/Icons'
-import { projectsList } from '../data/projectsList'
-import { careerTimeline } from '../data/timeline'
-import { toolkitCategories } from '../data/toolkit'
-import { getSimplifiedPosts } from '../utils/helpers'
+} from "../components/Icons";
+import { projectsList } from "../data/projectsList";
+import { careerTimeline } from "../data/timeline";
+import { toolkitCategories } from "../data/toolkit";
+import { getSimplifiedPosts } from "../utils/helpers";
 
 export default function Index({ data }) {
-  const latest = data.latest.edges
-  const totalPosts = data.allPosts.totalCount
-  const simplifiedLatest = useMemo(() => getSimplifiedPosts(latest), [latest])
+  const latest = data.latest.edges;
+  const totalPosts = data.allPosts.totalCount;
+  const simplifiedLatest = useMemo(() => getSimplifiedPosts(latest), [latest]);
   const featuredProjects = useMemo(
     () => projectsList.filter((project) => project.highlight),
-    []
-  )
-  const publicProjects = projectsList.filter((project) => project.public).length
+    [],
+  );
+  const publicProjects = projectsList.filter(
+    (project) => project.public,
+  ).length;
 
   return (
     <>
@@ -54,8 +56,8 @@ export default function Index({ data }) {
                 Indonesia, currently leading IT operations at RS Stella Maris
                 Makassar. My work spans reliable systems, infrastructure,
                 software, and technology for healthcare and business operations.
-                This is my digital home: things I’ve built, lessons I’ve learned,
-                and ideas I’m exploring.
+                This is my digital home: things I’ve built, lessons I’ve
+                learned, and ideas I’m exploring.
               </p>
 
               <div className="hero-cta-row">
@@ -73,8 +75,7 @@ export default function Index({ data }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="icon-link"
-                    aria-label="GitHub"
-                  >
+                    aria-label="GitHub">
                     <GithubIcon size={17} />
                   </a>
                   <a
@@ -82,8 +83,7 @@ export default function Index({ data }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="icon-link"
-                    aria-label="LinkedIn"
-                  >
+                    aria-label="LinkedIn">
                     <LinkedinIcon size={16} />
                   </a>
                   <a
@@ -91,8 +91,7 @@ export default function Index({ data }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="icon-link"
-                    aria-label="Instagram"
-                  >
+                    aria-label="Instagram">
                     <InstagramIcon size={17} />
                   </a>
                   <a
@@ -100,8 +99,7 @@ export default function Index({ data }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="icon-link"
-                    aria-label="Facebook"
-                  >
+                    aria-label="Facebook">
                     <FacebookIcon size={17} />
                   </a>
                 </div>
@@ -142,23 +140,22 @@ export default function Index({ data }) {
               </div>
 
               <div className="bento-spotlight-code" aria-hidden="true">
-                <span className="prompt">$</span>mysqldump -u root --single-transaction pos_db &gt; backup.sql
+                <span className="prompt">$</span>mysqldump -u root
+                --single-transaction pos_db &gt; backup.sql
               </div>
 
               <div className="bento-spotlight-footer">
                 <div className="project-links">
                   <Link
                     to="/mysql-backup-restore-using-vbnet-and-mysqldump/"
-                    className="btn btn-secondary btn-sm"
-                  >
+                    className="btn btn-secondary btn-sm">
                     Read article
                   </Link>
                   <a
                     href="https://github.com/GaroPpo/Backup-Restore-MySQL-Using-VB.Net"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-secondary btn-sm"
-                  >
+                    className="btn btn-secondary btn-sm">
                     <span>GitHub</span>
                     <ExternalLinkIcon size={13} />
                   </a>
@@ -275,8 +272,7 @@ export default function Index({ data }) {
                       className="project-card-title"
                       href={project.url}
                       target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                      rel="noopener noreferrer">
                       {project.name}
                     </a>
                   ) : (
@@ -302,8 +298,7 @@ export default function Index({ data }) {
                     {project.writeup && (
                       <Link
                         className="btn btn-secondary btn-sm"
-                        to={project.writeup}
-                      >
+                        to={project.writeup}>
                         Article
                       </Link>
                     )}
@@ -312,8 +307,7 @@ export default function Index({ data }) {
                         className="btn btn-secondary btn-sm"
                         href={project.url}
                         target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                        rel="noopener noreferrer">
                         <span>GitHub</span>
                         <ExternalLinkIcon size={13} />
                       </a>
@@ -344,8 +338,7 @@ export default function Index({ data }) {
             {careerTimeline.map((entry) => (
               <div
                 key={`${entry.period}-${entry.role}`}
-                className={`timeline-item${entry.current ? ' is-current' : ''}`}
-              >
+                className={`timeline-item${entry.current ? " is-current" : ""}`}>
                 <span className="timeline-dot" aria-hidden="true" />
                 <div className="timeline-header">
                   <span className="timeline-year">{entry.period}</span>
@@ -360,12 +353,12 @@ export default function Index({ data }) {
         </div>
       </section>
     </>
-  )
+  );
 }
 
-Index.Layout = Layout
+Index.Layout = Layout;
 
-export const Head = ({ location }) => <SEO pathname={location.pathname} />
+export const Head = ({ location }) => <SEO pathname={location.pathname} />;
 
 export const pageQuery = graphql`
   query IndexQuery {
@@ -397,4 +390,4 @@ export const pageQuery = graphql`
       }
     }
   }
-`
+`;

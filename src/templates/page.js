@@ -3,6 +3,7 @@ import { graphql } from 'gatsby'
 
 import { Layout } from '../components/Layout'
 import { SEO } from '../components/SEO'
+import { ContentImageLightbox } from '../components/ContentImageLightbox'
 import {
   ExternalLinkIcon,
   FacebookIcon,
@@ -51,10 +52,7 @@ export default function PageTemplate({ data }) {
             </div>
           </header>
 
-          <div
-            className="post-content"
-            dangerouslySetInnerHTML={{ __html: post.html }}
-          />
+          <ContentImageLightbox html={post.html} />
 
           <section className="connect-box" aria-label="Connect">
             <h3>Let’s connect</h3>

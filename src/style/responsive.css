@@ -18,15 +18,16 @@
 
   .hero-top-row {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 2.5rem;
   }
 
   .hero-avatar-wrap {
-    width: 108px;
-    height: 108px;
-    margin-top: 1.2rem;
+    width: clamp(108px, 19vw, 170px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    align-self: center;
   }
 
   .post-row {
@@ -67,8 +68,7 @@
   }
 
   .hero-avatar-wrap {
-    width: 124px;
-    height: 124px;
+    width: clamp(124px, 19vw, 190px);
   }
 
   .home-section {

@@ -9,45 +9,20 @@ export const careerTimeline = [
     current: true,
   },
   {
-    period: "2023",
+    period: "2023 - Present",
     role: "Freelance Operational Manager",
     org: "Rise Up Basketball Academy",
     type: "Freelance",
     description:
       "Coordinated finances, daily training operations, scheduling, and parent communication to support youth athlete programs.",
-  },
-  {
-    period: "2020 — Present",
-    role: "Entrepreneur",
-    org: "Polyflex, Polyprint & DTF Business",
-    type: "Entrepreneur",
-    description:
-      "Running a small business focused on polyflex, polyprint, and direct-to-film printing alongside technical work.",
     current: true,
   },
   {
-    period: "2021 — 2022",
-    role: "Cafe Supervisor",
-    org: "Food & Beverage Operations",
-    type: "Full-time",
-    description:
-      "Oversaw daily cafe operations, staff coordination, and service workflow during a hands-on chapter in hospitality management.",
-  },
-  {
-    period: "2019 — 2020",
-    role: "Store Supervisor",
-    org: "Retail Operations",
-    type: "Full-time",
-    description:
-      "Supervised store operations, inventory flow, and team execution in a fast-paced retail setting.",
-  },
-  {
-    period: "2017 — 2019",
-    role: "Office Staff",
-    org: "Wholesale Operations",
-    type: "Full-time",
-    description:
-      "Handled administrative and financial support operations while continuing to sharpen programming skills after graduating in Computer Science.",
+    period: "2017",
+    role: "Graduation",
+    org: "STMIK KHARISMA Makassar",
+    type: "Education",
+    description: "Bachelor of Informatics",
   },
   {
     period: "2016 — Present",

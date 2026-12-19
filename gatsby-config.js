@@ -64,6 +64,14 @@ module.exports = {
       resolve: 'gatsby-transformer-remark',
       options: {
         plugins: [
+          {
+            resolve: 'gatsby-remark-images-grid',
+            options: {
+              className: 'memorable-moments-grid',
+              gridGap: '1rem',
+              margin: '1.5rem 0 2rem',
+            },
+          },
           'gatsby-remark-autolink-headers',
           {
             resolve: 'gatsby-remark-images',
