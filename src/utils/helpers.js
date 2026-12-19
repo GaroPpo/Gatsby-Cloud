@@ -3,15 +3,14 @@ export function getSimplifiedPosts(posts, options = {}) {
     id: post.node.id,
     date: post.node.frontmatter.date,
     slug: post.node.fields.slug,
-    tags: post.node.frontmatter.tags,
-    categories: post.node.frontmatter.categories,
+    tags: post.node.frontmatter.tags || [],
+    categories: post.node.frontmatter.categories || [],
     title: options.shortTitle
       ? post.node.frontmatter.shortTitle
       : post.node.frontmatter.title,
     description: post.node.frontmatter.description,
-    ...(options.thumbnails && {
-      thumbnail: post.node.frontmatter?.thumbnail?.childImageSharp?.fixed,
-    }),
+    excerpt: post.node.excerpt,
+    timeToRead: post.node.timeToRead,
   }))
 }
 
@@ -39,13 +38,14 @@ export function capitalize(string) {
   return string.charAt(0).toUpperCase() + string.slice(1)
 }
 
-export function getFormattedDate(date) {
-  const dateArr = date.split(' ')
-  if (dateArr[1].startsWith('0')) {
-    dateArr[1] = dateArr[1].slice(1, 2)
-  } else {
-    dateArr[1] = dateArr[1].slice(0, 3)
-  }
+export function getFormattedDate(date, compact = false) {
+  if (!date) return ''
+  const parts = date.split(' ')
+  if (parts.length < 3) return date
 
-  return dateArr.join(' ')
+  const day = parts[0].replace(/^0/, '')
+  const month = parts[1].slice(0, 3)
+  const year = parts[2]
+
+  return compact ? `${month} ${year}` : `${month} ${day}, ${year}`
 }

@@ -5,3 +5,25 @@ export function wrapPageElement({ element, props }) {
 
   return <Layout {...props}>{element}</Layout>
 }
+
+export function onRenderBody({ setPreBodyComponents, setHtmlAttributes }) {
+  setHtmlAttributes({ lang: 'en' })
+  setPreBodyComponents([
+    <script
+      key="theme-init"
+      dangerouslySetInnerHTML={{
+        __html: `
+(function() {
+  try {
+    var saved = window.localStorage.getItem('theme');
+    var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+        `.trim(),
+      }}
+    />,
+  ])
+}

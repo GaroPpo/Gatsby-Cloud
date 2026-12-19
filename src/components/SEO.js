@@ -1,64 +1,74 @@
 import React from 'react'
-import Helmet from 'react-helmet'
+import { getSrc } from 'gatsby-plugin-image'
 
+import favicon from '../assets/favicon.png'
 import config from '../utils/config'
 
-export const SEO = ({ postNode, postPath, postSEO, customDescription }) => {
-  let title
-  let description
-  let image = config.siteLogo
-  let postURL
+export const SEO = ({
+  title: customTitle,
+  description: customDescription,
+  customDescription: legacyDescription,
+  postNode,
+  postPath,
+  postSEO,
+  pathname,
+}) => {
+  const siteUrl = config.siteUrl.replace(/\/$/, '')
+  let title = customTitle
+    ? `${customTitle} | ${config.siteTitle}`
+    : config.siteTitle
+  let description = customDescription || legacyDescription || config.description
+  let image = `${siteUrl}${config.siteLogo}`
+  let url = `${siteUrl}${pathname || postPath || '/'}`
 
-  if (postSEO) {
+  if (postSEO && postNode) {
     const postMeta = postNode.frontmatter
-    title = postMeta.title
-    description = postNode.excerpt
+    title = `${postMeta.title} | ${config.siteTitle}`
+    description = postNode.excerpt || description
 
-    if (postMeta.thumbnail && postMeta.thumbnail.childImageSharp && postMeta.thumbnail.childImageSharp.fixed) {
-      image = postMeta.thumbnail.childImageSharp.fixed.src;
-    } 
+    const thumbnailSrc = postMeta.thumbnail ? getSrc(postMeta.thumbnail) : null
+    if (thumbnailSrc) {
+      image = thumbnailSrc.startsWith('http')
+        ? thumbnailSrc
+        : `${siteUrl}${thumbnailSrc}`
+    }
 
-    postURL = `${config.siteUrl}${postPath}`
-  } else {
-    title = config.siteTitle
-    description = customDescription || config.description
+    url = `${siteUrl}${postPath || postNode.fields?.slug || '/'}`
   }
 
-  image = `${config.siteUrl}${image}`
   const schemaOrgJSONLD = [
     {
-      '@context': 'http://schema.org',
+      '@context': 'https://schema.org',
       '@type': 'WebSite',
-      url: config.siteUrl,
-      name: title,
-      alternateName: title,
+      url: siteUrl,
+      name: config.siteTitle,
+      alternateName: config.siteTitle,
     },
   ]
 
-  if (postSEO) {
+  if (postSEO && postNode) {
     schemaOrgJSONLD.push(
       {
-        '@context': 'http://schema.org',
+        '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
             item: {
-              '@id': postURL,
-              name: title,
+              '@id': url,
+              name: postNode.frontmatter.title,
               image,
             },
           },
         ],
       },
       {
-        '@context': 'http://schema.org',
+        '@context': 'https://schema.org',
         '@type': 'BlogPosting',
-        url: config.siteUrl,
-        name: title,
-        alternateName: title,
-        headline: title,
+        url,
+        name: postNode.frontmatter.title,
+        headline: postNode.frontmatter.title,
         image: {
           '@type': 'ImageObject',
           url: image,
@@ -67,25 +77,30 @@ export const SEO = ({ postNode, postPath, postSEO, customDescription }) => {
       }
     )
   }
+
   return (
-    <Helmet>
+    <>
+      <title>{title}</title>
+      <link rel="icon" type="image/png" href={favicon} />
+      <link rel="canonical" href={url} />
       <meta name="description" content={description} />
       <meta name="image" content={image} />
+      <meta name="theme-color" content="#fafaf8" />
 
       <script type="application/ld+json">
         {JSON.stringify(schemaOrgJSONLD)}
       </script>
 
-      <meta property="og:url" content={postSEO ? postURL : config.siteUrl} />
-      {postSEO && <meta property="og:type" content="article" />}
+      <meta property="og:url" content={url} />
+      <meta property="og:type" content={postSEO ? 'article' : 'website'} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
 
-      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
-    </Helmet>
+    </>
   )
 }

@@ -1,64 +1,92 @@
-import React from "react"
-import { Link } from "gatsby"
+import React, { useEffect, useState } from 'react'
+import { Link } from 'gatsby'
 
 import PersonLogo from '../assets/favicon.png'
-import moon from '../assets/moon.png'
-
-import { slugify } from '../utils/helpers'
+import { SunIcon, MoonIcon } from './Icons'
 
 const mainNavItems = [
-  {
-    url: '/',
-    label: 'Home',
-    mobileOnly: true
-  },
-  {
-    url: '/about',
-    label: 'About'
-  },
-  {
-    url: '/blog',
-    label: 'Blog'
-  },
-  {
-    url: '/project',
-    label: 'Project'
-  },
+  { url: '/about/', label: 'About' },
+  { url: '/blog/', label: 'Blog' },
+  { url: '/project/', label: 'Projects' },
 ]
+
+function NavClock() {
+  const [time, setTime] = useState('')
+
+  useEffect(() => {
+    const updateClock = () => {
+      const formatted = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Makassar',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(new Date())
+      setTime(formatted)
+    }
+
+    updateClock()
+    const timer = window.setInterval(updateClock, 15000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  return (
+    <span
+      className="nav-clock"
+      title="Local time in Makassar, Indonesia (WITA, UTC+8)"
+      aria-label={time ? `Makassar local time ${time} WITA` : 'Makassar time'}
+    >
+      <span className="nav-clock-dot" aria-hidden="true" />
+      <span>{time || '--:--'} WITA</span>
+    </span>
+  )
+}
 
 export const Navigation = ({ theme, onUpdateTheme }) => {
   return (
-    <section className="navigation">
-      <div class="container">
-        <div className="nav-wrapper">
-          <Link to="/" className="item brand">
-            <img src={PersonLogo} className="logo" alt="Eric Liputra" />
-            <span>Eric Liputra</span>
+    <header className="site-nav">
+      <div className="container nav-inner">
+        <div className="nav-left">
+          <Link to="/" className="nav-brand">
+            <span className="nav-brand-mark">
+              <img src={PersonLogo} alt="Eric Liputra" />
+            </span>
+            <span className="nav-brand-name">Eric Liputra</span>
           </Link>
-
-          <nav>
-            {mainNavItems.map((item) => (
-              <div className="nav-item-outer" key={item.url}>
-                <Link
-                  to={item.url}
-                  key={item.label}
-                  activeClassName="active"
-                  className={`item ${slugify(item.label)} ${item.mobileOnly ? 'mobile-only' : ''
-                    }`}
-                >
-                  <span>{item.label}</span>
-                </Link>
-              </div>
-            ))}
-          </nav>
+          <NavClock />
         </div>
 
-        <div className="theme-toggle">
-          <button onClick={onUpdateTheme}>
-            <img src={moon} alt="Theme" />
+        <div className="nav-actions">
+          <nav className="nav-links" aria-label="Primary">
+            {mainNavItems.map((item) => (
+              <Link
+                key={item.url}
+                to={item.url}
+                activeClassName="active"
+                partiallyActive={item.url !== '/'}
+                className="nav-link"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <span className="nav-divider" aria-hidden="true" />
+
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={onUpdateTheme}
+            aria-label={
+              theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+            }
+            title={
+              theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+            }
+          >
+            {theme === 'dark' ? <SunIcon size={16} /> : <MoonIcon size={16} />}
           </button>
         </div>
       </div>
-    </section>
+    </header>
   )
 }

@@ -1,5 +1,11 @@
+const netlifyAdapter = require('gatsby-adapter-netlify').default
+
 module.exports = {
-  adapter: require('gatsby-adapter-netlify').default(),
+  trailingSlash: 'always',
+  adapter: netlifyAdapter({
+    excludeDatastoreFromEngineFunction: false,
+    imageCDN: false,
+  }),
   siteMetadata: {
     title: 'Eric Liputra',
     author: {
@@ -8,37 +14,34 @@ module.exports = {
     pathPrefix: '/',
     siteUrl: 'https://www.ericliputra.com',
     description:
-      'Software engineer and open-source creator. This is my digital garden.',
+      'IT Specialist, web builder, and curious tinkerer from Makassar, Indonesia.',
     logo: 'https://www.ericliputra.com/logo.png',
   },
   plugins: [
-
     // ===================================================================================
-    // Meta
+    // Meta & Manifest
     // ===================================================================================
-    'gatsby-plugin-react-helmet',
     {
       resolve: 'gatsby-plugin-manifest',
       options: {
         name: 'Eric Liputra',
         short_name: 'Eric Liputra',
         description:
-          'Software engineer and open source creator. This is my digital garden.',
+          'IT Specialist, web builder, and curious tinkerer from Makassar, Indonesia.',
         start_url: '/',
-        background_color: 'white',
-        theme_color: '#6b76f3',
+        background_color: '#fafaf8',
+        theme_color: '#4338ca',
         display: 'minimal-ui',
-        icon: `static/logo.png`,
+        icon: 'static/logo.png',
       },
     },
 
     // ===================================================================================
-    // Images and static
+    // Images & Filesystem
     // ===================================================================================
-
-    `gatsby-plugin-image`,
-    `gatsby-plugin-sharp`,
-    `gatsby-transformer-sharp`,
+    'gatsby-plugin-image',
+    'gatsby-plugin-sharp',
+    'gatsby-transformer-sharp',
     {
       resolve: 'gatsby-source-filesystem',
       options: {
@@ -57,7 +60,6 @@ module.exports = {
     // ===================================================================================
     // Markdown
     // ===================================================================================
-
     {
       resolve: 'gatsby-transformer-remark',
       options: {
@@ -66,7 +68,7 @@ module.exports = {
           {
             resolve: 'gatsby-remark-images',
             options: {
-              maxWidth: 800,
+              maxWidth: 900,
               linkImagesToOriginal: false,
               backgroundColor: 'transparent',
             },
@@ -87,53 +89,6 @@ module.exports = {
             },
           },
         ],
-      },
-    },
-
-    // ===================================================================================
-    // Search
-    // ===================================================================================
-
-    {
-      resolve: 'gatsby-plugin-local-search',
-      options: {
-        name: 'pages',
-        engine: 'flexsearch',
-        engineOptions: {
-          encode: 'icase',
-          tokenize: 'forward',
-          async: false,
-        },
-        query: `
-          {
-            allMarkdownRemark(filter: { frontmatter: { template: { eq: "post" } } }) {
-              nodes {
-                id
-                frontmatter {
-                  title
-                  categories
-                  tags
-                  slug
-                  date(formatString: "MMMM DD, YYYY")
-                }
-                rawMarkdownBody
-              }
-            }
-          }
-        `,
-        ref: 'id',
-        index: ['title', 'tags'],
-        store: ['id', 'slug', 'title', 'tags', 'date'],
-        normalizer: ({ data }) =>
-          data.allMarkdownRemark.nodes.map((node) => ({
-            id: node.id,
-            slug: `/${node.frontmatter.slug}`,
-            title: node.frontmatter.title,
-            body: node.rawMarkdownBody,
-            tags: node.frontmatter.tags,
-            categories: node.frontmatter.categories,
-            date: node.frontmatter.date,
-          })),
       },
     },
   ],

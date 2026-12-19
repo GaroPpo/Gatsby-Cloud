@@ -3,7 +3,9 @@ const config = {
   siteUrl: 'https://www.ericliputra.com',
   siteLogo: '/logo.png',
   description:
-    'Software engineer and open source creator. This is my digital garden.',
+    'IT Specialist, web builder, and curious tinkerer from Makassar, Indonesia. Personal notes, tutorials, and projects.',
+  location: 'Makassar, ID',
+  email: '',
 }
 
 export default config
