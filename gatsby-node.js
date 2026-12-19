@@ -1,5 +1,19 @@
 const path = require('path')
 
+exports.createSchemaCustomization = ({ actions }) => {
+  actions.createTypes(`
+    type MarkdownRemarkFrontmatter {
+      title: String
+      date: Date @dateformat
+      slug: String
+      categories: [String]
+      tags: [String]
+      thumbnail: File @fileByRelativePath
+      template: String
+    }
+  `)
+}
+
 // Helpers
 function slugify(str) {
   return (
